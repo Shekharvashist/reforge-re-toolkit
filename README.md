@@ -1,21 +1,22 @@
 # ReForge
 
-**Reverse engineer karo. Evidence ke saath. Phir apna version banao.**
+**Reverse engineer anything. With evidence. Then build your own version.**
 
 ReForge is a lightweight, dependency-free reverse-engineering *triage*
 toolkit for humans and coding agents. Point it at a file, an app
-folder or a website, and it tells you:
+folder, or a website, and it tells you:
 
-- Ye hai kya — ELF, PE, APK, Electron app, website, archive…
-- Andar kya hai — sections, DEX files, native libraries, dependencies,
-  script bundles, network endpoints
-- Evidence kya hai — har finding ke saath uska saboot aur confidence
-- Limitations kya hain — triage kya *nahi* bata sakta
-- Next questions — deep dive kahan se shuru karein
+- **What it is** — ELF, PE, APK, Electron app, website, archive, and more
+- **What is inside it** — sections, DEX files, native libraries,
+  dependencies, script bundles, network endpoints
+- **What the evidence is** — every finding ships with its evidence
+  and a confidence level
+- **What the limitations are** — what triage alone cannot prove
+- **What to ask next** — where the deep dive should start
 
 It is the first look before the heavy tools (Ghidra, IDA, Hopper,
-jadx). No code is executed, nothing is uploaded — analysis runs
-locally with Python's standard library only.
+jadx). No code is executed and nothing is uploaded — analysis runs
+locally using only Python's standard library.
 
 ## Quick start
 
@@ -23,17 +24,17 @@ locally with Python's standard library only.
 git clone https://github.com/Shekharvashist/reforge-re-toolkit.git
 cd reforge-re-toolkit
 
-# Kisi file ya app folder ki triage
+# Triage a file or an app folder
 PYTHONPATH=src python3 -m reforge analyze ./app.apk
 PYTHONPATH=src python3 -m reforge analyze ./my-electron-app --out report.md
 
-# Website ki triage
+# Triage a website
 PYTHONPATH=src python3 -m reforge url https://example.com
 
-# Sirf strings
+# Extract strings only
 PYTHONPATH=src python3 -m reforge strings ./binary --min-length 8
 
-# JSON report (agents/scripts ke liye)
+# JSON report (for agents and scripts)
 PYTHONPATH=src python3 -m reforge analyze ./binary --json
 ```
 
@@ -68,49 +69,49 @@ PYTHONPATH=src python3 -m reforge mcp
 
 Tools exposed:
 
-| Tool | Kaam |
+| Tool | Purpose |
 |---|---|
-| `analyze_target` | Local file/directory ki static triage + evidence report |
-| `analyze_url` | Website ke initial HTML ki triage (JS execute nahi hota) |
+| `analyze_target` | Static triage of a local file or directory, with an evidence report |
+| `analyze_url` | Triage of a website's initial HTML (JavaScript is not executed) |
 
-Agent ke liye ready-made skill bhi hai: [SKILL.md](SKILL.md).
+A ready-made agent skill is included as well: [SKILL.md](SKILL.md).
 
 ## What it understands
 
 | Target | Details |
 |---|---|
-| ELF (Linux/Android native) | class, machine, entry point, headers, stripped check |
-| PE (Windows EXE/DLL) | machine, sections + per-section entropy (packing hint) |
-| APK / JAR / ZIP | entries, DEX files, native `.so` libraries, manifest |
-| App directory | file stats, largest files, `package.json`, Electron hints |
-| Website | title, headers, tech hints, script bundles, forms |
+| ELF (Linux/Android native) | Class, machine, entry point, headers, stripped check |
+| PE (Windows EXE/DLL) | Machine, sections with per-section entropy (packing hint) |
+| APK / JAR / ZIP | Entries, DEX files, native `.so` libraries, manifest |
+| App directory | File statistics, largest files, `package.json`, Electron hints |
+| Website | Title, headers, technology hints, script bundles, forms |
 | Any file | SHA-256/MD5, entropy, ASCII + UTF-16 strings, URLs/emails/IPs |
 
 ## Background
 
-Ye project [morluto/rea](https://github.com/morluto/rea) — "Reverse
-Engineer Anything" (MIT licensed) — ko study karke banaya gaya ek
-chhota, original alternative hai. REA ka core idea liya gaya hai:
-agent ko reverse-engineering tools do, aur har conclusion ke saath
-evidence + limitations do. Lekin ReForge ka code poori tarah naya hai,
-Python stdlib mein hai, aur heavy decompilers ki jagah fast first-look
-triage par focus karta hai. Detail notes:
+This project was built by studying
+[morluto/rea](https://github.com/morluto/rea) — "Reverse Engineer
+Anything" (MIT licensed) — and rebuilding its core idea as a small,
+original alternative: give agents reverse-engineering tools, and ship
+every conclusion with evidence and limitations. ReForge's code is
+entirely new, written in pure Python, and focused on fast first-look
+triage instead of heavy decompilers. Detailed notes:
 [docs/reverse-engineering-notes.md](docs/reverse-engineering-notes.md).
 
 ## Roadmap
 
 - [ ] Mach-O header parsing (macOS/iOS binaries)
-- [ ] JS bundle analysis (webpack/vite chunk map, API endpoints)
-- [ ] Compare mode: do versions ke beech kya badla
-- [ ] Optional bridges: jadx / Ghidra headless jab available hon
+- [ ] JavaScript bundle analysis (webpack/Vite chunk maps, API endpoints)
+- [ ] Compare mode: what changed between two versions
+- [ ] Optional bridges to jadx / Ghidra headless when available
 - [ ] HTML report output
 
 ## Responsible use
 
-ReForge sirf lawful research, education, interoperability aur apne
-ya authorized software ke analysis ke liye hai. Kisi aur ke software
-ko bina permission reverse engineer karna, license bypass karna, ya
-cracks banana is project ka maksad nahi hai.
+ReForge is for lawful research, education, interoperability, and
+analysis of software you own or are authorized to examine. It is not
+intended for unauthorized reverse engineering, license bypassing, or
+creating cracks.
 
 ## License
 

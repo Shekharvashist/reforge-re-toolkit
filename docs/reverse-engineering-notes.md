@@ -47,8 +47,8 @@ scoped to the step before the heavy decompilers:
 - **Agent-ready from day one.** CLI with `--json`, an MCP stdio
   server (`analyze_target`, `analyze_url`), and a `SKILL.md` that
   teaches an agent the workflow and the lawful-use boundaries.
-- **Hinglish-first docs.** Written for creators who think in
-  Hinglish and build in English.
+- **English documentation.** README, skill, and notes are written
+  in plain English for a global audience.
 
 No REA code was copied. REA is MIT licensed (Copyright (c) 2026
 morluto), which permits studying and building on its ideas;

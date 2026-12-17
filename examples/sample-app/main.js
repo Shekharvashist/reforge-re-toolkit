@@ -1,3 +1,3 @@
-// Sample app entry point — ReForge is directory ko triage karke
-// package.json, dependencies aur layout hints dikhayega.
-console.log("Sample app chal raha hai");
+// Sample app entry point. ReForge triages this directory and reports
+// the package.json details, dependencies, and layout hints.
+console.log("Sample app is running");
