@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "reforge-re-toolkit"
+version = "0.1.0"
+description = "Reverse-engineer triage with evidence reports — CLI + MCP server, zero dependencies."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Shekhar Vashist" }]
+keywords = ["reverse-engineering", "binary-analysis", "mcp", "cli", "static-analysis"]
+
+[project.scripts]
+reforge = "reforge.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

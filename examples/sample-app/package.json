@@ -1,0 +1,1 @@
+{"dependencies":{"electron":"^30.0.0"},"description":"Chhota sample app ReForge triage test karne ke liye","main":"main.js","name":"sample-app","scripts":{"start":"node main.js"},"version":"1.0.0"}
